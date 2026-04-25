@@ -186,5 +186,16 @@
 
             // 2. Qo'lda yozilganlarni yig'ish
             const oN = document.getElementById('other-n-1').value;
+            const oP = document.getElementById('other-p-1').value;
+            if (oN && oP > 0) { result.items.push({ name: oN, price: parseInt(oP) }); }
+
+            result.total = updateTotal();
+
+            if (result.total === 0) { tg.showAlert("Xo'jayin, hech bo'lmasa bitta summaga xarajatni yozing!"); return; }
+
+            tg.sendData(JSON.stringify(result));
+            tg.close();
+        });
+    </script>
 </body>
 </html>
