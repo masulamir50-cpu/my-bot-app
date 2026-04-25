@@ -3,186 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shaxsiy Hisobchim - Premium</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>VIP Moliyachi Mini App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
             --bg-color: #faf9f6; /* Qaymoq rang fon */
-            --primary: #b99a6e;  /* Klassik oltin-bronza */
             --card-bg: #ffffff;
-            --text: #2c3e50;
-            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --primary: #8b6e4b;  /* Jiddiy, to'q bronza/tillarang */
+            --text-main: #333333;
+            --text-soft: #7f8c8d;
         }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text);
-            margin: 0;
-            padding: 10px;
-            padding-bottom: 80px;
-        }
+        body { font-family: 'Roboto', sans-serif; background: var(--bg-color); color: var(--text-main); padding: 10px; margin: 0; padding-bottom: 90px; }
 
-        /* Tepada limit kartasi */
-        .header-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            margin-bottom: 20px;
-            border: 1px solid #f1eae0;
-        }
-
-        .header-card h2 { margin: 0; font-size: 14px; text-transform: uppercase; color: #7f8c8d; }
-        .limit-val { font-size: 26px; font-weight: 700; color: var(--primary); margin: 10px 0; }
+        /* Tepadagi jiddiy limit kartasi */
+        .limit-card { background: var(--card-bg); border-radius: 18px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); text-align: center; margin-bottom: 20px; border: 1px solid #f1eae0; }
+        .limit-card h2 { margin: 0; font-size: 13px; text-transform: uppercase; color: var(--text-soft); letter-spacing: 1px; }
+        .limit-val { font-size: 24px; font-weight: 700; color: var(--primary); margin: 8px 0; }
+        .limit-info { font-size: 12px; color: var(--text-soft); }
 
         /* Bo'limlar sarlavhasi */
-        .section-header {
-            font-size: 18px;
-            font-weight: 700;
-            margin: 20px 5px 10px 5px;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-        }
+        .section-header { font-size: 17px; font-weight: 700; margin: 20px 5px 10px 5px; color: var(--primary); display: flex; align-items: center; }
 
-        /* Grid - Yonma-yon joylashuv */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr); /* 3 tadan yonma-yon */
-            gap: 10px;
-        }
+        /* Compact Grid - Yonma-yon joylashuv */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
-        .item-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            padding: 10px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            border: 1px solid #f1eae0;
-            position: relative;
-        }
+        .item-card { background: var(--card-bg); border-radius: 15px; padding: 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #f1eae0; position: relative; transition: 0.2s; }
+        .item-card:active { transform: scale(0.97); }
 
-        .item-card img {
-            width: 45px;
-            height: 45px;
-            object-fit: contain;
-            margin-bottom: 5px;
-        }
+        /* Haqiqiy va Professional Rasmlar */
+        .item-card img { width: 100%; height: 50px; object-fit: cover; border-radius: 10px; margin-bottom: 5px; }
 
-        .item-name { font-size: 11px; font-weight: 600; display: block; height: 30px; }
+        .item-name { font-size: 11px; font-weight: 600; display: block; height: 30px; line-height: 1.3; overflow: hidden; }
 
         /* Galochka katagi */
-        .checkbox-container {
-            position: absolute;
-            top: 5px;
-            right: 5px;
-        }
+        .checkbox-container { position: absolute; top: 5px; right: 5px; }
+        .checkbox-container input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
 
-        .item-card input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); }
+        /* Summa yozish joyi - Elegant */
+        .sum-input { width: 90%; border: 1px solid #eee; border-radius: 8px; padding: 5px; font-size: 12px; text-align: center; margin-top: 5px; outline: none; background: #fafafa; font-weight: bold; }
+        .sum-input:focus { border-color: var(--primary); background: white; }
 
-        /* Summa yozish joyi */
-        .sum-input {
-            width: 100%;
-            border: 1px solid #eee;
-            border-radius: 8px;
-            padding: 5px;
-            font-size: 12px;
-            text-align: center;
-            margin-top: 5px;
-            outline: none;
-            background: #fafafa;
-        }
+        /* Boshqa to'lovlar - Payme uslubi */
+        .other-card { grid-column: span 3; padding: 15px; display: flex; flex-direction: column; align-items: start; }
+        .other-input-group { width: 100%; display: flex; gap: 8px; margin-top: 8px; }
 
-        /* Pastki tugma */
-        .footer-btn {
-            position: fixed;
-            bottom: 10px;
-            left: 10px;
-            right: 10px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 18px;
-            border-radius: 15px;
-            font-size: 16px;
-            font-weight: 700;
-            box-shadow: 0 5px 15px rgba(185, 154, 110, 0.3);
-        }
+        /* Pastki qat'iy tugma */
+        .footer-container { position: fixed; bottom: 0; left: 0; right: 0; padding: 15px; background: rgba(250, 249, 246, 0.95); }
+        .footer-btn { width: 100%; background: linear-gradient(135deg, #8b6e4b 0%, #6f583c 100%); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 15px rgba(139, 110, 75, 0.3); }
+        .footer-btn:active { opacity: 0.9; }
+
     </style>
 </head>
 <body>
 
-    <div class="header-card">
+    <div class="limit-card">
         <h2>Oylik Limit</h2>
         <div class="limit-val">5,000,000 UZS</div>
-        <div style="font-size: 12px; color: #95a5a6;">Tanlangan: <span id="total-show">0</span> UZS</div>
+        <div class="limit-info">Hozir tanlandi: <span id="total-show" font-weight="bold">0</span> UZS</div>
     </div>
 
-    <div class="section-header">🥦 Sabzavotlar</div>
-    <div class="grid" id="veg-grid">
-        </div>
+    <div class="section-header">🍎 Mevalar & Sabzavotlar</div>
+    <div class="grid" id="veg-grid"></div>
 
-    <div class="section-header">🛒 Oziq-ovqat & Shirinliklar</div>
+    <div class="section-header">🛒 Oziq-ovqat</div>
     <div class="grid" id="food-grid"></div>
 
     <div class="section-header">🥤 Ichimliklar</div>
     <div class="grid" id="drink-grid"></div>
 
-    <div class="section-header">⚡️ Kommunal to'lovlar</div>
+    <div class="section-header">⚡️ Kommunal & To'lovlar</div>
     <div class="grid" id="pay-grid"></div>
 
     <div class="section-header">👕 Kiyim-kechak</div>
     <div class="grid">
-        <div class="item-card" style="grid-column: span 3;">
-            <span class="item-name">Barcha kiyim xaridlari uchun umumiy summa</span>
-            <input type="number" class="sum-input" id="clothing-sum" placeholder="Umumiy summa yozing">
+        <div class="item-card other-card">
+            <span class="item-name" style="text-align: left; height: auto;">Umumiy kiyim-kechak xarajatlari</span>
+            <input type="number" class="sum-input clothing-sum" placeholder="Umumiy summa yozing" style="text-align: left; padding: 10px; font-size: 14px; width: 95%;">
         </div>
     </div>
 
-    <button class="footer-btn" id="send-data">HARAJATLARNI TASDIQLASH</button>
+    <div class="section-header">📝 Boshqalar (Ro'yxatda yo'q)</div>
+    <div class="grid">
+        <div class="item-card other-card">
+            <span class="item-name" style="text-align: left; height: auto;">O'zingiz nomini va summasini yozing</span>
+            <div class="other-input-group">
+                <input type="text" id="other-n-1" placeholder="Nima xarid?" style="width: 60%; border: 1px solid #eee; border-radius: 8px; padding: 10px; font-size: 13px;">
+                <input type="number" id="other-p-1" placeholder="Summa" style="width: 35%; border: 1px solid #eee; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: bold;">
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-container">
+        <button class="footer-btn" id="send-data">MOLIYAVIY HISOBOТNI TASDIQLASH</button>
+    </div>
 
     <script>
         let tg = window.Telegram.WebApp;
         tg.expand();
 
-        // MAHSULOTLAR BAZASI
+        // PROFESSIONAL VA TAHBIY RASMLAR BAZASI
         const data_base = {
             vegs: [
-                {n: 'Kartoshka', r: 'https://cdn-icons-png.flaticon.com/512/1135/1135544.png'},
-                {n: 'Piyoz', r: 'https://cdn-icons-png.flaticon.com/512/2909/2909808.png'},
-                {n: 'Sabzi', r: 'https://cdn-icons-png.flaticon.com/512/1041/1041355.png'},
-                {n: 'Pomidor', r: 'https://cdn-icons-png.flaticon.com/512/1202/1202125.png'},
-                {n: 'Bodring', r: 'https://cdn-icons-png.flaticon.com/512/2346/2346850.png'},
-                {n: 'Sarimsoq', r: 'https://cdn-icons-png.flaticon.com/512/2153/2153641.png'}
+                {n: 'Olma (Premium)', r: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cadb?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Banan', r: 'https://images.unsplash.com/photo-1571771894821-ad9b9881b94d?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Uzum', r: 'https://images.unsplash.com/photo-1596367407372-96cb88503db6?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Piyoz (Toza)', r: 'https://images.unsplash.com/photo-1580170428434-9f2746402941?q=80&w=200&auto=format&fit=crop'}, // Mana endi piyoz!
+                {n: 'Kartoshka', r: 'https://images.unsplash.com/photo-1518977676601-b53f02ac6d31?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Pomidor', r: 'https://images.unsplash.com/photo-1582284540020-8acbe03f4924?q=80&w=200&auto=format&fit=crop'}
             ],
             foods: [
-                {n: 'Kolbasa (Dudlangan)', r: 'https://cdn-icons-png.flaticon.com/512/2550/2550260.png'},
-                {n: 'Pishloq', r: 'https://cdn-icons-png.flaticon.com/512/806/806527.png'},
-                {n: 'Shokolad', r: 'https://cdn-icons-png.flaticon.com/512/2553/2553755.png'},
-                {n: 'Pechenye', r: 'https://cdn-icons-png.flaticon.com/512/992/992717.png'},
-                {n: 'Sut', r: 'https://cdn-icons-png.flaticon.com/512/372/372971.png'},
-                {n: 'Tuxum', r: 'https://cdn-icons-png.flaticon.com/512/837/837160.png'}
+                {n: 'Gush (Svejiy)', r: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Kolbasa (Premium)', r: 'https://images.unsplash.com/photo-1585325842838-8a892b1a1348?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Tuxum', r: 'https://images.unsplash.com/photo-1516448620398-c5f44bf9f441?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Pechenye', r: 'https://images.unsplash.com/photo-1603194511674-c361993b4555?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Sut', r: 'https://images.unsplash.com/photo-1563636619-e910029339cf?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Pishloq', r: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?q=80&w=200&auto=format&fit=crop'}
             ],
             drinks: [
-                {n: 'Pepsi/Kola', r: 'https://cdn-icons-png.flaticon.com/512/3105/3105044.png'},
-                {n: 'Sharbat (Sok)', r: 'https://cdn-icons-png.flaticon.com/512/2442/2442006.png'},
-                {n: 'Energetik', r: 'https://cdn-icons-png.flaticon.com/512/2769/2769614.png'},
-                {n: 'Mineral Suv', r: 'https://cdn-icons-png.flaticon.com/512/2405/2405479.png'}
+                {n: 'Kola', r: 'https://images.unsplash.com/photo-1629203851022-ae7a22919d3b?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Sharbat (Sok)', r: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Mineral Suv', r: 'https://images.unsplash.com/photo-1562184552-997c461abbe6?q=80&w=200&auto=format&fit=crop'}
             ],
             utils: [
-                {n: 'Elektr', r: 'https://cdn-icons-png.flaticon.com/512/2731/2731636.png'},
-                {n: 'Tabiiy Gaz', r: 'https://cdn-icons-png.flaticon.com/512/1598/1598158.png'},
-                {n: 'Ichimlik Suvi', r: 'https://cdn-icons-png.flaticon.com/512/3105/3105807.png'},
-                {n: 'Musor', r: 'https://cdn-icons-png.flaticon.com/512/2892/2892672.png'},
-                {n: 'Internet', r: 'https://cdn-icons-png.flaticon.com/512/93/93158.png'},
-                {n: 'Paynet', r: 'https://cdn-icons-png.flaticon.com/512/3121/3121768.png'}
+                {n: 'Elektr to\'lovi', r: 'https://images.unsplash.com/photo-1511211758993-979f42907be1?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Gaz to\'lovi', r: 'https://images.unsplash.com/photo-1616172671569-45ff72d005f5?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Paynet / Click', r: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=200&auto=format&fit=crop'},
+                {n: 'Internet', r: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=200&auto=format&fit=crop'}
             ]
         };
 
-        // FUNKSIYA: GRIDLARNI TO'LDIRISH
+        // GRIDLARNI TO'LDIRISH
         function fillGrid(containerId, list) {
             const container = document.getElementById(containerId);
             list.forEach(item => {
@@ -191,7 +143,7 @@
                         <div class="checkbox-container"><input type="checkbox" class="item-cb"></div>
                         <img src="${item.r}">
                         <span class="item-name">${item.n}</span>
-                        <input type="number" class="sum-input" placeholder="Summa">
+                        <input type="number" class="sum-input" placeholder="0 UZS">
                     </div>
                 `;
             });
@@ -202,31 +154,37 @@
         fillGrid('drink-grid', data_base.drinks);
         fillGrid('pay-grid', data_base.utils);
 
-        // TASDIQLASH
-        document.getElementById('send-data').addEventListener('click', () => {
-            let result = { items: [], total: 0 };
-            
-            // Barcha kartochkalarni tekshirish
+        // HISOBLASH (Real vaqtda)
+        function updateTotal() {
+            let total = 0;
             document.querySelectorAll('.item-card').forEach(card => {
                 const cb = card.querySelector('.item-cb');
                 const input = card.querySelector('.sum-input');
-                
+                if ((cb && cb.checked && input.value > 0) || (input && !cb && input.value > 0)) {
+                    total += parseInt(input.value);
+                }
+            });
+            document.getElementById('total-show').innerText = total.toLocaleString('en-US');
+            return total;
+        }
+
+        document.querySelectorAll('.sum-input, .item-cb').forEach(el => { el.addEventListener('input', updateTotal); });
+
+        // TASDIQLASH VA YUBORISH
+        document.getElementById('send-data').addEventListener('click', () => {
+            let result = { items: [], total: 0 };
+            
+            // 1. Grid elementlarini yig'ish
+            document.querySelectorAll('.item-card').forEach(card => {
+                const cb = card.querySelector('.item-cb');
+                const input = card.querySelector('.sum-input');
                 if ((cb && cb.checked && input.value > 0) || (input && !cb && input.value > 0)) {
                     const name = card.querySelector('.item-name').innerText;
-                    const price = parseInt(input.value);
-                    result.items.push({ name: name, price: price });
-                    result.total += price;
+                    result.items.push({ name: name, price: parseInt(input.value) });
                 }
             });
 
-            if (result.total === 0) {
-                tg.showAlert("Xo'jayin, hech bo'lmasa bitta narsani belgilab, summasini yozing!");
-                return;
-            }
-
-            tg.sendData(JSON.stringify(result));
-            tg.close();
-        });
-    </script>
+            // 2. Qo'lda yozilganlarni yig'ish
+            const oN = document.getElementById('other-n-1').value;
 </body>
 </html>
