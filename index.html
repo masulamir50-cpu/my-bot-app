@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; padding: 20px; }
+        .card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { margin-top: 0; color: #0088cc; text-align: center; font-size: 20px; }
+        .item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .item span { font-size: 16px; font-weight: bold; }
+        input { width: 90px; padding: 8px; border: 1px solid #ddd; border-radius: 8px; text-align: center; font-size: 16px; outline: none; }
+        input:focus { border-color: #0088cc; }
+        button { width: 100%; background: #0088cc; color: white; border: none; padding: 15px; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🛒 Bozorlik ro'yxati</h2>
+        <div id="list">
+            <div class="item"><span>🥔 Kartoshka</span><input type="number" class="price" data-name="Kartoshka" placeholder="0"></div>
+            <div class="item"><span>🧅 Piyoz</span><input type="number" class="price" data-name="Piyoz" placeholder="0"></div>
+            <div class="item"><span>🥤 Kola</span><input type="number" class="price" data-name="Kola" placeholder="0"></div>
+            <div class="item"><span>🍗 Gril</span><input type="number" class="price" data-name="Gril" placeholder="0"></div>
+            <div class="item"><span>🚕 Yandex Taksi</span><input type="number" class="price" data-name="Yandex Taksi" placeholder="0"></div>
+            <div class="item"><span>🍪 Pechenye</span><input type="number" class="price" data-name="Pechenye" placeholder="0"></div>
+        </div>
+    </div>
+    <button id="save_btn">✅ SAQLASH VA YUBORISH</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Saytni to'liq ekranda ochish
+
+        document.getElementById("save_btn").addEventListener("click", () => {
+            let data = { items: [], total: 0 };
+            document.querySelectorAll(".price").forEach(input => {
+                if(input.value > 0) {
+                    data.items.push({ name: input.getAttribute("data-name"), price: input.value });
+                    data.total += parseInt(input.value);
+                }
+            });
+
+            if(data.total > 0) {
+                tg.sendData(JSON.stringify(data)); // Ma'lumotni botga yuborish
+            } else {
+                alert("Xo'jayin, hech bo'lmasa bitta summaga narx yozing!");
+            }
+        });
+    </script>
+</body>
+</html>
