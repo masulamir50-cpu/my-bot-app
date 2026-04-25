@@ -3,104 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIP Moliyachi</title>
+    <title>VIP Moliyachi - Modern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        :root { --bg: #faf9f6; --card: #ffffff; --primary: #8b6e4b; --text: #333; }
-        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding: 10px; margin: 0; padding-bottom: 90px; }
-        .limit-card { background: var(--card); border-radius: 15px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; margin-bottom: 20px; border: 1px solid #f1eae0; }
-        .limit-val { font-size: 22px; font-weight: bold; color: var(--primary); margin: 5px 0; }
-        .section-header { font-size: 16px; font-weight: bold; margin: 15px 5px 10px; color: var(--primary); }
-        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .item-card { background: var(--card); border-radius: 12px; padding: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.03); border: 1px solid #f1eae0; position: relative; }
-        .item-card img { width: 100%; height: 60px; object-fit: contain; margin-bottom: 5px; border-radius: 5px; }
-        .item-name { font-size: 10px; font-weight: bold; display: block; height: 25px; line-height: 1.2; }
-        .checkbox-container { position: absolute; top: 5px; right: 5px; }
-        .sum-input { width: 90%; border: 1px solid #eee; border-radius: 5px; padding: 5px; font-size: 11px; text-align: center; margin-top: 5px; outline: none; background: #fafafa; }
-        .footer-container { position: fixed; bottom: 0; left: 0; right: 0; padding: 15px; background: white; border-top: 1px solid #eee; }
-        .footer-btn { width: 100%; background: var(--primary); color: white; border: none; padding: 15px; border-radius: 10px; font-size: 15px; font-weight: bold; }
+        :root {
+            --bg-color: #fcfbf9; /* Juda mayin qaymoq rang */
+            --text-main: #2c3e50;
+            --primary: #9b7a54; /* Sokin bronza/jigarrang */
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0 15px 120px 15px; /* Pastdan ko'proq joy */
+        }
+
+        /* Tepdagi Limit Qismi */
+        .limit-header {
+            text-align: center;
+            padding: 25px 0 15px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(155, 122, 84, 0.2);
+        }
+        .limit-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #7f8c8d; }
+        .limit-val { font-size: 28px; font-weight: 700; color: var(--primary); margin: 5px 0; }
+        .current-spend { font-size: 13px; color: #95a5a6; }
+        .current-spend span { font-weight: 600; color: var(--text-main); }
+
+        /* Sarlavhalar */
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 30px 0 15px 0;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tikka Ro'yxat (List Layout) */
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Modern, qutisizga yaqin Element */
+        .list-item {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .list-item:active { transform: scale(0.98); }
+
+        /* Rasmlar (To'rtburchak qutisiz, yumaloq va tabiiy) */
+        .item-image-wrapper {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%; /* Dumaloq qilib, qutiga o'xshashlikni yo'qotamiz */
+            overflow: hidden;
+            margin-right: 15px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .item-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+        .item-name {
+            font-size: 15px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Summa yozish */
+        .sum-input {
+            width: 80px;
+            border: none;
+            border-bottom: 2px solid #e0e0e0;
+            padding: 5px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: transparent;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .sum-input:focus { border-bottom-color: var(--primary); }
+
+        /* Yashirin Galochka (Siz yozsangiz avtomat yoqiladi) */
+        .hidden-cb { display: none; }
+
+        /* Pastki tugma */
+        .footer-fixed {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            padding: 15px 20px 25px 20px;
+            background: linear-gradient(to top, rgba(252,251,249,1) 70%, rgba(252,251,249,0));
+        }
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 15px rgba(155, 122, 84, 0.4);
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
-    <div class="limit-card">
-        <div>OYLIK LIMIT</div>
+
+    <div class="limit-header">
+        <div class="limit-title">Oylik Limit</div>
         <div class="limit-val">5,000,000 UZS</div>
-        <div style="font-size: 11px;">Tanlandi: <span id="total-show">0</span> UZS</div>
+        <div class="current-spend">Hozirgi xarajat: <span id="total-display">0</span> UZS</div>
     </div>
 
-    <div class="section-header">🍎 Mevalar & Sabzavotlar</div>
-    <div class="grid" id="veg-grid"></div>
+    <div class="section-title">🥔 Sabzavotlar va Mevalar</div>
+    <div class="list-container" id="veg-list"></div>
 
-    <div class="section-header">🛒 Oziq-ovqat</div>
-    <div class="grid" id="food-grid"></div>
+    <div class="section-title">🥩 Oziq-ovqat va Go'sht</div>
+    <div class="list-container" id="food-list"></div>
 
-    <div class="section-header">🥤 Ichimliklar</div>
-    <div class="grid" id="drink-grid"></div>
+    <div class="section-title">🥤 Ichimliklar</div>
+    <div class="list-container" id="drink-list"></div>
 
-    <div class="footer-container">
-        <button class="footer-btn" id="send-data">TASDIQLASH</button>
+    <div class="section-title">⚡️ Kommunal va To'lovlar</div>
+    <div class="list-container" id="pay-list"></div>
+
+    <div class="footer-fixed">
+        <button class="submit-btn" id="send-data-btn">HISOBLASH VA YUBORISH</button>
     </div>
 
     <script>
         let tg = window.Telegram.WebApp;
         tg.expand();
 
-        const db = {
+        // HAQIQIY FOTOLAR (Yumaloq kesishga moslangan)
+        const products = {
             vegs: [
-                {n: 'Olma', r: 'https://cdn-icons-png.flaticon.com/512/415/415733.png'},
-                {n: 'Banan', r: 'https://cdn-icons-png.flaticon.com/512/2909/2909761.png'},
-                {n: 'Piyoz', r: 'https://cdn-icons-png.flaticon.com/512/723/723657.png'},
-                {n: 'Kartoshka', r: 'https://cdn-icons-png.flaticon.com/512/1135/1135544.png'},
-                {n: 'Pomidor', r: 'https://cdn-icons-png.flaticon.com/512/1202/1202125.png'},
-                {n: 'Sabzi', r: 'https://cdn-icons-png.flaticon.com/512/1041/1041355.png'}
+                { id: 'v1', name: 'Kartoshka', img: 'https://images.unsplash.com/photo-1518977676601-b53f02ac6d31?q=80&w=300&auto=format&fit=crop' },
+                { id: 'v2', name: 'Piyoz', img: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?q=80&w=300&auto=format&fit=crop' },
+                { id: 'v3', name: 'Sabzi', img: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=300&auto=format&fit=crop' },
+                { id: 'v4', name: 'Pomidor', img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?q=80&w=300&auto=format&fit=crop' },
+                { id: 'v5', name: 'Banan', img: 'https://images.unsplash.com/photo-1571771894821-ad9b9881b94d?q=80&w=300&auto=format&fit=crop' }
             ],
             foods: [
-                {n: 'Go\'sht', r: 'https://cdn-icons-png.flaticon.com/512/1041/1041337.png'},
-                {n: 'Sut', r: 'https://cdn-icons-png.flaticon.com/512/869/869476.png'},
-                {n: 'Tuxum', r: 'https://cdn-icons-png.flaticon.com/512/2713/2713499.png'},
-                {n: 'Shokolad', r: 'https://cdn-icons-png.flaticon.com/512/2553/2553755.png'}
+                { id: 'f1', name: 'Go\'sht (Lahm)', img: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=300&auto=format&fit=crop' },
+                { id: 'f2', name: 'Tuxum', img: 'https://images.unsplash.com/photo-1587486913049-53fc88980bfc?q=80&w=300&auto=format&fit=crop' },
+                { id: 'f3', name: 'Sut', img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=300&auto=format&fit=crop' },
+                { id: 'f4', name: 'Kolbasa / Sosiska', img: 'https://images.unsplash.com/photo-1585325842838-8a892b1a1348?q=80&w=300&auto=format&fit=crop' }
             ],
             drinks: [
-                {n: 'Kola', r: 'https://cdn-icons-png.flaticon.com/512/2405/2405449.png'},
-                {n: 'Suv', r: 'https://cdn-icons-png.flaticon.com/512/824/824935.png'}
-            ]
-        };
-
-        function fill(id, list) {
-            const el = document.getElementById(id);
-            list.forEach(i => {
-                el.innerHTML += `<div class="item-card">
-                    <div class="checkbox-container"><input type="checkbox" class="cb"></div>
-                    <img src="${i.r}">
-                    <span class="item-name">${i.n}</span>
-                    <input type="number" class="sum" placeholder="0">
-                </div>`;
-            });
-        }
-        fill('veg-grid', db.vegs); fill('food-grid', db.foods); fill('drink-grid', db.drinks);
-
-        function update() {
-            let t = 0;
-            document.querySelectorAll('.item-card').forEach(c => {
-                const s = c.querySelector('.sum').value;
-                if(c.querySelector('.cb').checked && s > 0) t += parseInt(s);
-            });
-            document.getElementById('total-show').innerText = t.toLocaleString();
-        }
-        document.querySelectorAll('.sum, .cb').forEach(e => e.addEventListener('input', update));
-
-        document.getElementById('send-data').addEventListener('click', () => {
-            let res = { items: [], total: 0 };
-            document.querySelectorAll('.item-card').forEach(c => {
-                const v = c.querySelector('.sum').value;
-                if(c.querySelector('.cb').checked && v > 0) {
-                    res.items.push({ name: c.querySelector('.item-name').innerText, price: v });
-                    res.total += parseInt(v);
-                }
-            });
-            if(res.total > 0) { tg.sendData(JSON.stringify(res)); tg.close(); }
-            else tg.showAlert("Summa kiriting!");
-        });
-    </script>
-</body>
-</html>
+                { id: 'd1', name: 'Coca-Cola / Pepsi', img: 'https://images.
